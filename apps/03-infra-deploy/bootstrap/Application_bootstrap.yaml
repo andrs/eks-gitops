@@ -11,8 +11,8 @@ spec:
   source:
     directory:
       recurse: true
-    path: provider-aws-eks/apps/03-infra-deploy/infra
-    repoURL: https://github.com/sebastian-colomar/hive-through-gitops
+    path: apps/03-infra-deploy/infra
+    repoURL: https://github.com/andrs/eks-gitops.git
     targetRevision: HEAD
   syncPolicy:
     automated:

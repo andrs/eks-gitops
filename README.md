@@ -408,4 +408,4 @@ This repository was adapted from [`hive-through-gitops/provider-aws`](hive-throu
 
 ## 📄 License
 
-This project is licensed under the [Apache License 2.0](hive-through-gitops/LICENSE).
+This project is licensed under the [Apache License 2.0](

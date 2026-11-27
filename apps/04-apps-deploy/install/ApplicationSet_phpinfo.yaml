@@ -15,9 +15,9 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/sebastian-colomar/hive-through-gitops
+        repoURL: https://github.com/andrs/eks-gitops.git
         targetRevision: HEAD
-        path: provider-aws-eks/gitops/components/apps/phpinfo/chart
+        path: charts/phpinfo
         helm:
           valueFiles:
             - values.yaml
