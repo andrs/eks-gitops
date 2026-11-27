@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::992382824243:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/50BE73D1B58C0790514782354762D9E7"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "oidc.eks.eu-west-1.amazonaws.com/id/50BE73D1B58C0790514782354762D9E7:sub": "system:serviceaccount:kube-system:ebs-csi-controller-sa",
+          "oidc.eks.eu-west-1.amazonaws.com/id/50BE73D1B58C0790514782354762D9E7:aud": "sts.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

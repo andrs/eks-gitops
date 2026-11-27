@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aws-ebs-csi-driver
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://kubernetes-sigs.github.io/aws-ebs-csi-driver
+    chart: aws-ebs-csi-driver
+    targetRevision: "2.37.*"
+    helm:
+      releaseName: aws-ebs-csi-driver
+      values: |
+        controller:
+          serviceAccount:
+            create: true
+            name: ebs-csi-controller-sa
+            annotations:
+              eks.amazonaws.com/role-arn: arn:aws:iam::992382824243:role/eks-ebs-csi-role
+          replicaCount: 1
+        storageClasses:
+          - name: gp3
+            annotations:
+              storageclass.kubernetes.io/is-default-class: "true"
+            parameters:
+              type: gp3
+              encrypted: "true"
+            reclaimPolicy: Delete
+            volumeBindingMode: WaitForFirstConsumer
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
