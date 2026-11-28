@@ -24,3 +24,28 @@ phpinfo             phpinfo-phpinfo-helm-6b869fd598-xfhgb                       
 phpinfo             phpinfo-phpinfo-helm-6b869fd598-zmbpl                       1/1     Running   0          130m
 ubuntu@ip-10-0-10-176:~/src/eks-gitops$
 ```
+
+
+```
+ubuntu@ip-10-0-10-176:~/src/eks-gitops$ curl -s https://oidc.eks.eu-west-1.amazonaws.com/id/50BE73D1B58C0790514782354762D9E7/.well-known/openid-configuration | jq
+{
+  "issuer": "https://oidc.eks.eu-west-1.amazonaws.com/id/50BE73D1B58C0790514782354762D9E7",
+  "jwks_uri": "https://oidc.eks.eu-west-1.amazonaws.com/id/50BE73D1B58C0790514782354762D9E7/keys",
+  "authorization_endpoint": "urn:kubernetes:programmatic_authorization",
+  "response_types_supported": [
+    "id_token"
+  ],
+  "subject_types_supported": [
+    "public"
+  ],
+  "claims_supported": [
+    "sub",
+    "iss"
+  ],
+  "id_token_signing_alg_values_supported": [
+    "RS256"
+  ]
+}
+ubuntu@ip-10-0-10-176:~/src/eks-gitops$
+
+```
